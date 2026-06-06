@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бегущий в лабиринте</title>
+<style>
+  body {
+    margin: 0;
+    background: #0d1b2a;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  #nav {
+    background: #0a1628;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid white;
+  }
+
+  #nav-logo {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  #nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 16px;
+    font-size: 13px;
+  }
+
+  #nav a:hover {
+    text-decoration: underline;
+  }
+
+  #hero {
+    padding: 60px 20px;
+    background: #0a1628;
+  }
+
+  #hero-title {
+    font-size: 40px;
+    margin-bottom: 8px;
+  }
+
+  #hero-sub {
+    color: #aac4e0;
+    margin-bottom: 20px;
+  }
+
+  #hero-img {
+    width: 220px;
+    border-radius: 10px;
+    border: 3px solid white;
+  }
+
+  #hero-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 28px;
+    background: white;
+    color: #0d1b2a;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+
+  #hero-btn:hover {
+    background: #aac4e0;
+  }
+
+  #about {
+    padding: 50px 20px;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  #about h2 {
+    font-size: 24px;
+    border-bottom: 2px solid white;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  #about p {
+    color: #aac4e0;
+    line-height: 1.8;
+  }
+
+  #characters {
+    padding: 50px 20px;
+    background: #0a1628;
+  }
+
+  #characters h2 {
+    font-size: 24px;
+    border-bottom: 2px solid white;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+
+  #chars-grid {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  #char-thomas,
+  #char-minho,
+  #char-newt {
+    background: #162840;
+    border: 1px solid #2a4a6a;
+    border-radius: 10px;
+    width: 150px;
+    overflow: hidden;
+  }
+
+  #char-thomas img,
+  #char-minho img,
+  #char-newt img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+
+  .char-name {
+    font-weight: bold;
+    padding: 10px 8px 4px;
+  }
+
+  .char-role {
+    color: #aac4e0;
+    font-size: 12px;
+    padding: 0 8px 10px;
+  }
+
+  #posters {
+    padding: 50px 20px;
+  }
+
+  #posters h2 {
+    font-size: 24px;
+    border-bottom: 2px solid white;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+
+  #posters-grid {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #posters-grid img {
+    width: 160px;
+    border-radius: 8px;
+    border: 2px solid #2a4a6a;
+  }
+
+  #quote {
+    padding: 40px 20px;
+    background: #0a1628;
+  }
+
+  #quote-text {
+    font-size: 18px;
+    font-style: italic;
+    color: #aac4e0;
+    max-width: 460px;
+    margin: 0 auto 10px;
+    line-height: 1.6;
+  }
+
+  #quote-author {
+    color: #556677;
+    font-size: 13px;
+  }
+
+  #footer {
+    padding: 20px;
+    border-top: 1px solid #2a4a6a;
+    color: #556677;
+    font-size: 13px;
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+    50%       { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+  }
+
+  @keyframes glowBorder {
+    0%, 100% { border-color: #2a4a6a; }
+    50%       { border-color: #5a9fd4; }
+  }
+  #nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  #nav a {
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  #nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #aac4e0;
+    transition: width 0.3s ease;
+  }
+
+  #nav a:hover {
+    text-decoration: none;
+    color: #aac4e0;
+  }
+
+  #nav a:hover::after {
+    width: 100%;
+  }
+
+  #hero-title {
+    animation: fadeInDown 0.9s ease both;
+  }
+
+  #hero-title::after {
+    content: '|';
+    margin-left: 4px;
+    color: #aac4e0;
+    animation: blink 1s step-end infinite;
+  }
+  #hero-sub {
+    animation: fadeInUp 0.9s ease 0.3s both;
+  }
+  #hero-img {
+    animation: fadeIn 1.2s ease 0.5s both;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  #hero-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(170, 196, 224, 0.4);
+  }
+
+  #hero-btn {
+    animation: fadeInUp 1s ease 0.7s both, pulse 2.5s ease 1.7s infinite;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  #hero-btn:hover {
+    transform: scale(1.06);
+  }
+  .char-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .char-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(90, 159, 212, 0.35);
+    border-color: #5a9fd4;
+  }
+  .poster-item {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .poster-item:hover {
+    transform: scale(1.08) rotate(1deg);
+    box-shadow: 0 10px 30px rgba(90, 159, 212, 0.4);
+    animation: glowBorder 1.5s ease infinite;
+  }
+  #quote-text::before {
+    content: '❝ ';
+    color: #5a9fd4;
+    font-size: 22px;
+  }
+
+  #quote-text::after {
+    content: ' ❞';
+    color: #5a9fd4;
+    font-size: 22px;
+  }
+  #facts {
+    padding: 50px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  #facts h2 {
+    font-size: 24px;
+    border-bottom: 2px solid white;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+  .facts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .fact-card {
+    background: #162840;
+    border: 1px solid #2a4a6a;
+    border-radius: 10px;
+    padding: 18px 20px;
+    width: 160px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .fact-card:hover {
+    transform: translateY(-6px);
+    border-color: #5a9fd4;
+  }
+  .fact-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #5a9fd4;
+    margin-bottom: 6px;
+  }
+
+ 
+  .fact-label {
+    color: #aac4e0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+
+  #trilogy {
+    padding: 50px 20px;
+    background: #0a1628;
+  }
+
+  #trilogy h2 {
+    font-size: 24px;
+    border-bottom: 2px solid white;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+
+  .trilogy-list {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .trilogy-item {
+    background: #162840;
+    border: 1px solid #2a4a6a;
+    border-radius: 10px;
+    padding: 18px 22px;
+    min-width: 160px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .trilogy-item:hover {
+    transform: translateY(-6px);
+    border-color: #5a9fd4;
+  }
+
+  .trilogy-num {
+    font-size: 13px;
+    color: #5a9fd4;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .trilogy-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .trilogy-year {
+    color: #556677;
+    font-size: 12px;
+  }
+
+</style>
+</head>
+<body>
+
+  <nav id="nav">
+    <div id="nav-logo">ЛАБИРИНТ</div>
+    <div>
+      <a href="#hero">Главная</a>
+      <a href="#about">О фильме</a>
+      <a href="#characters">Персонажи</a>
+      <a href="#posters">Постеры</a>
+    
+      <a href="#facts">Факты</a>
+      <a href="#trilogy">Трилогия</a>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <h1 id="hero-title">Бегущий в лабиринте</h1>
+    <p id="hero-sub">The Maze Runner · 2014</p>
+    <img
+      id="hero-img"
+      src="https://m.media-amazon.com/images/M/MV5BMjUyNTA3MTAyM15BMl5BanBnXkFtZTgwOTEyMTkyMjE@._V1_.jpg"
+      alt="Постер фильма"
+    >
+    <br>
+    <a href="#about" id="hero-btn">О фильме</a>
+  </section>
+
+  <section id="about">
+    <h2>О фильме</h2>
+    <p>
+      Томас просыпается в лифте без воспоминаний.
+      Он попадает в лагерь подростков внутри огромного лабиринта.
+      Каждый день Бегущие ищут выход. Ночью лабиринт закрывается
+      и выпускает чудовищ — Grievers.
+    </p>
+  </section>
+
+  <section id="characters">
+    <h2>Персонажи</h2>
+    <div id="chars-grid">
+
+      <div id="char-thomas" class="char-card">
+        <img
+          src="https://avatars.mds.yandex.net/get-kinopoisk-image/1599028/fcb24141-0f1d-414b-90d8-6663392a58b7/1920x"
+          alt="Томас"
+        >
+        <div class="char-name">Томас</div>
+        <div class="char-role">Главный герой</div>
+      </div>
+
+      <div id="char-minho" class="char-card">
+        <img
+          src="https://avatars.mds.yandex.net/i?id=fa5cb5b188de468eae51bceee81cb430e4b1e92a-4255510-images-thumbs&n=13"
+          alt="Минхо"
+        >
+        <div class="char-name">Минхо</div>
+        <div class="char-role">Лидер бегущих</div>
+      </div>
+
+      <div id="char-newt" class="char-card">
+        <img
+          src="https://avatars.mds.yandex.net/i?id=0629e09b2764b170088b79ac3115ccc3dd8b3131-5123535-images-thumbs&n=13"
+          alt="Ньют"
+        >
+        <div class="char-name">Ньют</div>
+        <div class="char-role">Заместитель</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="posters">
+    <h2>Постеры</h2>
+    <div id="posters-grid">
+    
+      <img class="poster-item" src="https://avatars.mds.yandex.net/i?id=f5d6addfd89122d4c81f290204df191f6741898e-8210620-images-thumbs&n=13" alt="Постер 1">
+      <img class="poster-item" src="https://avatars.mds.yandex.net/i?id=b097f2685572c32cf96462dc2f3749d8f07f3e23-4774101-images-thumbs&n=13" alt="Постер 2">
+      <img class="poster-item" src="https://avatars.mds.yandex.net/i?id=fa2f07d619bc06cd8ed81d17636b64e1ad52449e-5169626-images-thumbs&n=13" alt="Постер 3">
+    </div>
+  </section>
+  <section id="facts">
+    <h2>Факты о фильме</h2>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="fact-number">$34M</div>
+        <div class="fact-label">Бюджет фильма</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">$348M</div>
+        <div class="fact-label">Сборы в мировом прокате</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">113</div>
+        <div class="fact-label">Минут хронометраж</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">6.3</div>
+        <div class="fact-label">Рейтинг IMDb</div>
+      </div>
+    </div>
+  </section>
+  <section id="trilogy">
+    <h2>Трилогия</h2>
+    <ul class="trilogy-list">
+      <li class="trilogy-item">
+        <div class="trilogy-num">Часть I</div>
+        <div class="trilogy-title">Бегущий в лабиринте</div>
+        <div class="trilogy-year">2014</div>
+      </li>
+      <li class="trilogy-item">
+        <div class="trilogy-num">Часть II</div>
+        <div class="trilogy-title">В обжигающих песках</div>
+        <div class="trilogy-year">2015</div>
+      </li>
+      <li class="trilogy-item">
+        <div class="trilogy-num">Часть III</div>
+        <div class="trilogy-title">Лекарство от смерти</div>
+        <div class="trilogy-year">2018</div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="quote">
+    <p id="quote-text">"Если мы не будем двигаться вперед — мы умрём здесь"</p>
+    <p id="quote-author">— Томас</p>
+  </section>
+
+  <footer id="footer">
+    Бегущий в лабиринте · 2014
+  </footer>
+
+</body>
+</html>

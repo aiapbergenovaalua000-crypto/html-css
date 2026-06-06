@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Медиазапросы</title>
+<style>
+
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4ff;
+    color: #333;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: #888;
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+
+  .orientation-hint {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 40px;
+    font-weight: bold;
+  }
+
+  .cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px 20px;
+    width: 200px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  .card .icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+  }
+
+  .card h3 { font-size: 16px; margin: 0 0 6px; }
+  .card p  { font-size: 13px; color: #999; margin: 0; }
+
+  .icon-blue   { background: #4f9ef8; animation: spin 3s linear infinite; }
+  .icon-red    { background: #f87070; animation: pulse 1.5s ease-in-out infinite; }
+  .icon-green  { background: #70c97e; animation: move 2s ease-in-out infinite alternate; }
+  .icon-purple { background: #b07ef8; animation: color 4s linear infinite; }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.3); }
+  }
+  @keyframes move {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-20px); }
+  }
+  @keyframes color {
+    0%   { background: #b07ef8; }
+    50%  { background: #f87070; }
+    100% { background: #b07ef8; }
+  }
+
+  
+  .info {
+    margin-top: 50px;
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    text-align: left;
+  }
+
+  .info h2 { font-size: 18px; margin: 0 0 12px; }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row span:first-child { color: #888; }
+  .info-row span:last-child  { font-weight: bold; color: #4f9ef8; }
+
+  .device-label {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .device-label strong {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-left: 8px;
+  }
+
+
+  @media (max-width: 990px) {
+    body { background: #fff4e6; padding: 30px 16px; }
+
+    h1 { font-size: 28px; }
+
+    .cards { gap: 14px; }
+
+    .card { width: 160px; padding: 20px 14px; }
+
+    .device-label strong {
+      background: #ffa94d;
+      color: white;
+    }
+  }
+
+
+  @media (max-width: 600px) {
+    body { background: #e8f8ef; padding: 24px 12px; }
+
+    h1 { font-size: 22px; }
+
+    .subtitle { font-size: 14px; }
+
+  
+    .cards { flex-direction: column; align-items: center; }
+
+    .card { width: 100%; max-width: 320px; padding: 18px; }
+
+    .device-label strong {
+      background: #40c074;
+      color: white;
+    }
+  }
+
+
+  @media (orientation: landscape) {
+    .orientation-hint {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+    .orientation-hint::before { content: "Горизонтальная ориентация"; }
+  }
+
+  @media (orientation: portrait) {
+    .orientation-hint {
+      background: #fce7f3;
+      color: #be185d;
+    }
+    .orientation-hint::before { content: "Вертикальная ориентация"; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>Медиазапросы</h1>
+  <p class="subtitle">Измени размер окна — фон и размеры изменятся!</p>
+
+  <div class="orientation-hint"></div>
+
+ 
+  <div class="cards">
+    <div class="card">
+      <div class="icon icon-blue"></div>
+      <h3>Вращение</h3>
+      <p>rotate(360deg)</p>
+    </div>
+    <div class="card">
+      <div class="icon icon-red"></div>
+      <h3>Пульсация</h3>
+      <p>scale(1.3)</p>
+    </div>
+    <div class="card">
+      <div class="icon icon-green"></div>
+      <h3>Движение</h3>
+      <p>translateY()</p>
+    </div>
+    <div class="card">
+      <div class="icon icon-purple"></div>
+      <h3>Цвет</h3>
+      <p>background</p>
+    </div>
+  </div>
+
+ 
+  <div class="info">
+    <h2>Контрольные точки (breakpoints)</h2>
+    <div class="info-row">
+      <span>Десктоп</span>
+      <span>шире 990px — синий фон</span>
+    </div>
+    <div class="info-row">
+      <span>Планшет</span>
+      <span>до 990px — оранжевый фон</span>
+    </div>
+    <div class="info-row">
+      <span>Мобильный</span>
+      <span>до 600px — зелёный фон</span>
+    </div>
+    <div class="info-row">
+      <span>Ориентация</span>
+      <span>landscape / portrait</span>
+    </div>
+  </div>
+</body>
+</html>
